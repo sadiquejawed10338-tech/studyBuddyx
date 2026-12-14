@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: studybuddy
+  config:
+    # Loads backend/.env (KEY=VALUE lines) when present. Real env vars also work.
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native   # hosts proxy requests; keeps per-IP rate limits correct
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+jwt:
+  secret: ${JWT_SECRET}          # at least 32 characters
+  expiration-ms: 3600000         # 1 hour
+
+gemini:
+  api-key: ${GEMINI_API_KEY}
+  model: ${GEMINI_MODEL:gemini-2.5-flash}
+
+app:
+  allowed-origin: ${ALLOWED_ORIGIN:http://localhost:5173}

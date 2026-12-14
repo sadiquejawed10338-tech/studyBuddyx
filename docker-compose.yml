@@ -1,0 +1,15 @@
+# Optional: runs MySQL only. Backend and frontend run locally.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: studybuddy-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: change_me      # must match DB_PASSWORD in backend/.env
+      MYSQL_DATABASE: studybuddy
+    ports:
+      - "3306:3306"
+    volumes:
+      - studybuddy-data:/var/lib/mysql
+
+volumes:
+  studybuddy-data:
